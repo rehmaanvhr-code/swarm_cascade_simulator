@@ -1,0 +1,57 @@
+{
+  "swarm_sizes": [
+    10,
+    30,
+    100,
+    300,
+    1000
+  ],
+  "runs": 300,
+  "max_steps": 60,
+  "out_degree": 3,
+  "accept_same_model": 0.55,
+  "accept_other_model": 0.25,
+  "diverse_models": 4,
+  "reviews_per_step": 30,
+  "reviewer_catch": 0.9,
+  "detector_hit": 0.3,
+  "breaker_threshold": 3,
+  "designs": {
+    "no oversight": {
+      "human_checkpoints": false,
+      "checkpoint_share": 0.0,
+      "circuit_breaker": false,
+      "model_diversity": false
+    },
+    "human checkpoints": {
+      "human_checkpoints": true,
+      "checkpoint_share": 0.5,
+      "circuit_breaker": false,
+      "model_diversity": false
+    },
+    "circuit breaker": {
+      "human_checkpoints": false,
+      "checkpoint_share": 0.0,
+      "circuit_breaker": true,
+      "model_diversity": false
+    },
+    "model diversity": {
+      "human_checkpoints": false,
+      "checkpoint_share": 0.0,
+      "circuit_breaker": false,
+      "model_diversity": true
+    },
+    "all three": {
+      "human_checkpoints": true,
+      "checkpoint_share": 0.5,
+      "circuit_breaker": true,
+      "model_diversity": true
+    }
+  },
+  "notes": {
+    "accept_same_model": "Chance an agent accepts a wrong input from an agent on the same base model. Assumption.",
+    "accept_other_model": "Same chance when the two agents run on different base models. Assumed lower because their blind spots differ.",
+    "reviews_per_step": "Handoffs the human review team can read per step. Fixed while the swarm grows.",
+    "detector_hit": "Chance an automated check flags a wrong handoff. The breaker halts the swarm after breaker_threshold flags."
+  }
+}
